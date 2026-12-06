@@ -19,6 +19,36 @@
 
 <body data-theme="light" class="page-ready" style="">
     <div id="bg-canvas" aria-hidden="true"><i></i><i></i><i></i></div>
+    <script>
+    (function () {
+        var els = document.querySelectorAll('#bg-canvas i'); if (!els.length) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var tx = 0, ty = 0, cx = 0, cy = 0, tp = 0, cp = 0;
+        function prog() { var h = document.documentElement.scrollHeight - window.innerHeight; return h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0; }
+        window.addEventListener('mousemove', function (e) { tx = e.clientX / window.innerWidth - .5; ty = e.clientY / window.innerHeight - .5; }, { passive: true });
+        window.addEventListener('scroll', function () { tp = prog(); }, { passive: true });
+        tp = cp = prog();
+        function frame() {
+            cx += (tx - cx) * .04; cy += (ty - cy) * .04; cp += (tp - cp) * .06;
+            var vw = window.innerWidth / 100, vh = window.innerHeight / 100;
+            // chaque halo bouge avec la souris (sens et amplitude différents) et glisse quand on descend
+            var cfg = [
+                { hue: 355 - cp * 120, mx: -30, my: -30, sx: 30, sy: 70 },
+                { hue: 215 + cp * 90,  mx: 45,  my: 35,  sx: -35, sy: -40 },
+                { hue: 350 - cp * 60,  mx: -20, my: 40,  sx: 25, sy: -60 }
+            ];
+            for (var i = 0; i < els.length; i++) {
+                var k = cfg[i];
+                var x = (cx * k.mx + cp * k.sx) * vw / 3, y = (cy * k.my + cp * k.sy) * vh / 3;
+                els[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (1 + cp * .25).toFixed(3) + ')';
+                els[i].style.background = 'hsl(' + k.hue.toFixed(0) + ',65%,52%)';
+            }
+            if (!reduce) requestAnimationFrame(frame);
+        }
+        frame();
+        if (reduce) window.addEventListener('scroll', frame, { passive: true });
+    })();
+    </script>
 
     <!-- Theme Toggle -->
     <button class="theme-toggle" id="themeToggle" aria-label="Activer le thème sombre" aria-pressed="false">
