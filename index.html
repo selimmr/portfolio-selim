@@ -300,6 +300,7 @@
                 <div class="project-filters">
                     <button class="project-btn active" onclick="filterProjects('entreprise', this)">Missions en entreprise</button>
                     <button class="project-btn" onclick="filterProjects('formation', this)">Missions en formation</button>
+                    <button class="project-btn" onclick="filterProjects('perso', this)">Projets personnels</button>
                 </div>
                 <div id="entreprise-projects" class="project-group active-group" style="display: block;">
                     <div class="portfolio-grid">
@@ -460,39 +461,37 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-
-
-
-        
-
-        
-
-
-        
-
-
-        <!-- Projets personnels -->
-        <section class="portfolio visible" id="projets-perso">
-            <div class="container">
-                <h2 class="gsap-reveal">Projets personnels</h2>
-                <p style="text-align:center; color: var(--gray); margin-bottom: 2rem;">Application interne d'InfoConcept, conçue de ma propre initiative pour répondre à un besoin de l'entreprise.</p>
-                <div class="services-grid" style="grid-template-columns: minmax(280px, 760px); justify-content: center;">
+                <div id="perso-projects" class="project-group" style="display: none;">
+<p style="text-align:center; color: var(--gray); margin-bottom: 2rem;">Application interne d'InfoConcept, conçue de ma propre initiative pour répondre à un besoin de l'entreprise.</p>
+<div class="services-grid" style="grid-template-columns: minmax(280px, 760px); justify-content: center;">
                     <div class="service-card gsap-reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
-                        <img src="logo-infoconcept-app.png" alt="Logo de l'application InfoConcept" width="332" height="136" loading="lazy" style="max-width:220px; height:auto; margin-bottom:1.2rem;">
+                        <img src="logo-infoconcept-app.png" alt="Logo de l'application InfoConcept" width="332" height="136" style="max-width:220px; height:auto; margin-bottom:1.2rem;">
                         <h3>Application InfoConcept : InfoPlanning &amp; InfoStock</h3>
                         <p class="category" style="margin:0 0 .8rem;">Projet personnel – en dehors de l'entreprise</p>
                         <p><strong>InfoPlanning</strong> planifie les interventions des techniciens : client, horaire et statut. Chaque technicien se connecte et voit ses missions depuis son téléphone. <strong>InfoStock</strong> gère le matériel : quantités, emplacements, alertes de stock, fournisseurs et demandes d'achat.</p>
-                        <img src="appli-infoconcept-interface.png" alt="Interface de l'application : écran InfoPlanning à gauche, écran InfoStock à droite" width="1600" height="1549" loading="lazy" style="width:100%; height:auto; border-radius:12px; margin:1rem 0 .4rem;">
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; width:100%; margin:1rem 0 .4rem; justify-items:center;">
+                            <img src="appli-interface-planning.png" alt="Écran InfoPlanning de l'application" width="860" height="1720" style="width:100%; max-width:340px; height:auto; box-shadow:0 8px 24px rgba(0,0,0,.18); border-radius:25px;">
+                            <img src="appli-interface-stock.png" alt="Écran InfoStock de l'application" width="860" height="1720" style="width:100%; max-width:340px; height:auto; box-shadow:0 8px 24px rgba(0,0,0,.18); border-radius:25px;">
+                        </div>
                         <p style="color:var(--gray); font-size:.9rem;"><em>Captures de la version de démonstration, avec des données fictives.</em></p>
                         <div class="portfolio-tags" style="justify-content:center; margin:1rem 0 0;"><span class="portfolio-tag">Supabase</span><span class="portfolio-tag">PostgreSQL</span><span class="portfolio-tag">Gestion des droits</span><span class="portfolio-tag">Application web mobile</span></div>
                         <a href="https://selimmr.github.io/appli-infoconcept/" class="portfolio-link" target="_blank" rel="noopener noreferrer" style="margin-top:1.2rem;">Ouvrir l'application</a>
                         <p style="color:var(--gray); font-size:.85rem; margin-top:.6rem;">Une connexion est demandée : l'application contient les données réelles de l'entreprise.</p>
                     </div>
                 </div>
+                </div>
             </div>
         </section>
+
+
+
+        
+
+        
+
+
+        
+
 
         <!-- Dossier Examens Section -->
         <!-- Veille technologique -->
