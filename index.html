@@ -18,7 +18,7 @@
 </head>
 
 <body data-theme="light" class="page-ready" style="">
-    <div id="bg-canvas" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="bg-canvas" aria-hidden="true"><i></i><i></i><i></i><div class="bg-code"><b data-s="0.35" data-x="11" data-y="7">hostname: selim</b><b data-s="0.70" data-x="48" data-y="60">root@debian:~# whoami</b><b data-s="1.05" data-x="85" data-y="13">ping 8.8.8.8</b><b data-s="1.40" data-x="30" data-y="66">sudo apt update</b><b data-s="1.75" data-x="67" data-y="19">ssh selim@srv-01</b><b data-s="0.35" data-x="12" data-y="72">ip a</b><b data-s="0.70" data-x="49" data-y="25">systemctl status isc-dhcp-server</b><b data-s="1.05" data-x="86" data-y="78">nslookup infoconcept.fr</b><b data-s="1.40" data-x="31" data-y="31">192.168.10.0/24</b><b data-s="1.75" data-x="68" data-y="84">VLAN 10</b><b data-s="0.35" data-x="13" data-y="37">ipconfig /all</b><b data-s="0.70" data-x="50" data-y="90">docker ps</b><b data-s="1.05" data-x="87" data-y="43">chmod 755 script.sh</b><b data-s="1.40" data-x="32" data-y="96">tail -f /var/log/syslog</b><b data-s="1.75" data-x="69" data-y="49">DHCPDISCOVER</b><b data-s="0.35" data-x="14" data-y="2">uname -a</b><b data-s="0.70" data-x="51" data-y="55">git push origin main</b><b data-s="1.05" data-x="88" data-y="8">traceroute 1.1.1.1</b><b data-s="1.40" data-x="33" data-y="61">SELECT * FROM clients;</b><b data-s="1.75" data-x="70" data-y="14">BTS SIO · SISR</b></div></div>
     <script>
     (function () {
         var els = document.querySelectorAll('#bg-canvas i'); if (!els.length) return;
@@ -28,6 +28,8 @@
         window.addEventListener('mousemove', function (e) { tx = e.clientX / window.innerWidth - .5; ty = e.clientY / window.innerHeight - .5; }, { passive: true });
         window.addEventListener('scroll', function () { tp = prog(); }, { passive: true });
         tp = cp = prog();
+        var codes = document.querySelectorAll('#bg-canvas .bg-code b');
+        for (var q = 0; q < codes.length; q++) { codes[q].style.left = codes[q].dataset.x + '%'; }
         function frame() {
             cx += (tx - cx) * .04; cy += (ty - cy) * .04; cp += (tp - cp) * .06;
             var vw = window.innerWidth / 100, vh = window.innerHeight / 100;
@@ -42,6 +44,12 @@
                 var x = (cx * k.mx + cp * k.sx) * vw / 3, y = (cy * k.my + cp * k.sy) * vh / 3;
                 els[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (1 + cp * .25).toFixed(3) + ')';
                 els[i].style.background = 'hsl(' + k.hue.toFixed(0) + ',65%,52%)';
+            }
+            var H = window.innerHeight, sy = window.scrollY;
+            for (var q = 0; q < codes.length; q++) {
+                var c = codes[q], sp = parseFloat(c.dataset.s), y0 = parseFloat(c.dataset.y) / 100 * (H + 120);
+                var yy = (((y0 - sy * sp) % (H + 120)) + (H + 120)) % (H + 120) - 60;
+                c.style.transform = 'translate3d(' + (cx * 40 * sp).toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0)';
             }
             if (!reduce) requestAnimationFrame(frame);
         }

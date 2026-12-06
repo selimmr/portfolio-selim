@@ -3760,3 +3760,17 @@ body[data-theme="dark"] { background: linear-gradient(135deg, #0b1220 0%, #0f172
     background: transparent;
 }
 .hero::before { display: none; }
+
+#bg-canvas .bg-code b {
+    position: absolute;
+    top: 0;
+    font: 500 13px/1 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    color: var(--primary);
+    opacity: .16;
+    white-space: nowrap;
+    will-change: transform;
+}
+body[data-theme="dark"] #bg-canvas .bg-code b { color: #f0a0a0; opacity: .14; }
+#bg-canvas .bg-code b:nth-child(3n) { font-size: 11px; opacity: .11; }
+#bg-canvas .bg-code b:nth-child(4n) { font-size: 15px; }
+@media (max-width: 700px) { #bg-canvas .bg-code b:nth-child(even) { display: none; } }
