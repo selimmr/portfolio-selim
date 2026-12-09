@@ -3774,3 +3774,13 @@ body[data-theme="dark"] #bg-canvas .bg-code b { color: #f0a0a0; opacity: .14; }
 #bg-canvas .bg-code b:nth-child(3n) { font-size: 11px; opacity: .11; }
 #bg-canvas .bg-code b:nth-child(4n) { font-size: 15px; }
 @media (max-width: 700px) { #bg-canvas .bg-code b:nth-child(even) { display: none; } }
+
+/* Sections ajoutées : toujours visibles (évite qu'elles disparaissent avec l'animation au scroll) */
+#veille .gsap-reveal, #veille .gsap-fade, #veille .gsap-scale,
+#examens .gsap-reveal, #examens .gsap-fade, #examens .gsap-scale,
+#certifications .gsap-reveal, #certifications .gsap-fade, #certifications .gsap-scale,
+#cv .gsap-reveal, #cv .gsap-fade, #cv .gsap-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
