@@ -880,7 +880,7 @@
                         scrollTrigger: {
                             trigger: elem,
                             start: "top 90%",
-                            toggleActions: "play reverse play reverse"
+                            toggleActions: "play none none none"
                         }
                     }
                 );
@@ -897,7 +897,7 @@
                         scrollTrigger: {
                             trigger: elem,
                             start: "top 85%",
-                            toggleActions: "play reverse play reverse"
+                            toggleActions: "play none none none"
                         }
                     }
                 );
@@ -915,7 +915,7 @@
                         scrollTrigger: {
                             trigger: elem,
                             start: "top 90%",
-                            toggleActions: "play reverse play reverse"
+                            toggleActions: "play none none none"
                         }
                     }
                 );
@@ -1023,7 +1023,25 @@
                 }
             });
         });
-    </script>
+    
+        window.addEventListener('load', function () {
+            function refresh() { try { if (window.ScrollTrigger) ScrollTrigger.refresh(); } catch (e) {} }
+            setTimeout(refresh, 800); setTimeout(refresh, 2500);
+            // Filet de sécurité : tout bloc déjà passé à l'écran reste visible
+            var seen = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        var el = e.target;
+                        setTimeout(function () {
+                            if (parseFloat(getComputedStyle(el).opacity) < 0.5) { el.style.opacity = 1; el.style.transform = 'none'; }
+                        }, 1500);
+                        seen.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('#veille .gsap-reveal, #examens .gsap-reveal').forEach(function (el) { seen.observe(el); });
+        });
+</script>
 
 
 </body></html>
