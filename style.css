@@ -3784,3 +3784,12 @@ body[data-theme="dark"] #bg-canvas .bg-code b { color: #f0a0a0; opacity: .14; }
     transform: none !important;
     visibility: visible !important;
 }
+
+/* Pied de page : textes toujours en blanc (clair et sombre) */
+footer, footer p,
+.footer-links a, .footer-bottom, .footer-bottom p {
+    color: #ffffff !important;
+}
+.footer-links a { opacity: 0.9; }
+footer { background: #0f172a; }
+[data-theme="dark"] footer { background: #0a0a0a; }
