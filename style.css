@@ -3793,3 +3793,17 @@ footer, footer p,
 .footer-links a { opacity: 0.9; }
 footer { background: #0f172a; }
 [data-theme="dark"] footer { background: #0a0a0a; }
+
+/* Menu mobile : totalement invisible tant qu'il est fermé (évite les traînées blanches à droite sur ordinateur) */
+.mobile-menu {
+    visibility: hidden;
+    box-shadow: none;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.4s;
+}
+.mobile-menu.active {
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
